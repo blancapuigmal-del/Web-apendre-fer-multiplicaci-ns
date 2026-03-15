@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprèn les taules de multiplicar</title>
+  <style>
+    :root {
+      --bg: #fff0f6;
+      --card: #ffffff;
+      --accent: #f06292;
+      --accent-2: #c2185b;
+      --good: #2e9b63;
+      --bad: #d94c7a;
+      --text: #4a2340;
+      --shadow: 0 12px 30px rgba(139, 35, 84, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #fff0f6 0%, #ffd6e7 100%);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, #f48fb1, #ec407a);
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    nav button {
+      border: none;
+      background: rgba(255,255,255,0.22);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: white;
+      color: #d81b60;
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    section {
+      display: none;
+      animation: fade 0.28s ease;
+    }
+
+    section.active { display: block; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card,
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    h2, h3 { margin-top: 0; }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .table-box {
+      background: #fff;
+      border: 3px solid #f8bbd0;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .table-box h3 {
+      color: #d81b60;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .table-box p {
+      margin: 6px 0;
+      font-size: 0.97rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      background: linear-gradient(180deg, #fff5fa, #ffe0ef);
+      border-radius: 18px;
+      padding: 18px;
+      border: 2px solid #f3c1d8;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    select, button, input {
+      font: inherit;
+    }
+
+    .primary-btn, select, .answer-input {
+      min-width: 170px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid #2db2ff;
+      background: rgba(7, 19, 46, 0.9);
+      color: #ffffff;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: inset 0 0 12px rgba(45,178,255,0.18), 0 0 14px rgba(45,178,255,0.18);
+    }
+
+    .answer-input::placeholder {
+      color: rgba(214, 233, 255, 0.72);
+    }
+
+    .meteor-highlight {
+      box-shadow:
+        0 0 16px rgba(255,255,255,0.95),
+        0 0 28px rgba(255,255,255,0.65),
+        0 0 58px rgba(255, 100, 135, 0.6) !important;
+      transform: scale(1.06);
+    }
+
+    .meteor-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 18%, rgba(255,255,255,0.75) 0 1px, transparent 2px),
+        radial-gradient(circle at 22% 9%, rgba(255,255,255,0.65) 0 1px, transparent 2px),
+        radial-gradient(circle at 33% 20%, rgba(255,255,255,0.8) 0 1px, transparent 2px),
+        radial-gradient(circle at 48% 11%, rgba(255,255,255,0.7) 0 1px, transparent 2px),
+        radial-gradient(circle at 63% 17%, rgba(255,255,255,0.7) 0 1px, transparent 2px),
+        radial-gradient(circle at 74% 8%, rgba(255,255,255,0.85) 0 1px, transparent 2px),
+        radial-gradient(circle at 86% 14%, rgba(255,255,255,0.6) 0 1px, transparent 2px);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .primary-btn {
+      border: none;
+      background: linear-gradient(135deg, #f06292, #d81b60);
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .primary-btn:hover { filter: brightness(0.97); }
+
+    .game-area {
+      position: relative;
+      overflow: hidden;
+      height: 640px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(49, 68, 150, 0.14), transparent 28%),
+        linear-gradient(180deg, #020b2d 0%, #03113f 42%, #07163f 100%);
+      border-radius: 28px 28px 0 0;
+      border: 2px solid rgba(144, 188, 255, 0.22);
+      box-shadow:
+        inset 0 0 45px rgba(60, 110, 255, 0.08),
+        0 16px 50px rgba(6, 12, 40, 0.35);
+    }
+
+    .city {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 112px;
+      background: linear-gradient(180deg, rgba(18,28,48,0.95), rgba(28,42,68,0.98));
+      border-top: 1px solid rgba(129, 190, 255, 0.12);
+      box-shadow: inset 0 10px 25px rgba(255,255,255,0.03);
+      z-index: 4;
+    }
+
+    .meteor {
+      position: absolute;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #ffb3c7 0%, #ff6b88 28%, #ff3f63 52%, #c51447 78%, #7f0f34 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.05;
+      padding: 8px;
+      box-shadow:
+        0 0 10px rgba(255, 110, 145, 0.95),
+        0 0 24px rgba(255, 70, 110, 0.65),
+        0 0 46px rgba(255, 70, 110, 0.35);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.45);
+      user-select: none;
+      z-index: 2;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .meteor::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 46px;
+      left: 28px;
+      top: -26px;
+      background: linear-gradient(180deg, rgba(255, 133, 164, 0.9), rgba(255, 91, 126, 0.24), rgba(255, 91, 126, 0));
+      filter: blur(6px);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .meteor-shell {
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #09122f;
+    }
+
+    .meteor-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 22px;
+      background: linear-gradient(180deg, #1a2740, #222f48);
+      border: 2px solid rgba(145, 188, 255, 0.14);
+      border-top: none;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .hud-side {
+      color: #7fc0ff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .hud-side.right {
+      text-align: right;
+      color: #12d58f;
+      font-size: 1.05rem;
+    }
+
+    .hud-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: white;
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+
+    .question-box {
+      display: grid;
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    .big-question {
+      font-size: 2rem;
+      font-weight: 800;
+      text-align: center;
+      background: #fff7e8;
+      padding: 18px;
+      border-radius: 20px;
+      border: 3px dashed #f48fb1;
+    }
+
+    .feedback {
+      min-height: 28px;
+      font-weight: 700;
+    }
+
+    .good { color: var(--good); }
+    .bad { color: var(--bad); }
+
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .choice {
+      background: white;
+      border: 2px solid #f7c6da;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.15s, border 0.15s;
+    }
+
+    .choice:hover {
+      transform: translateY(-2px);
+      border-color: #c2185b;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 18px;
+      perspective: 1200px;
+    }
+
+    .flashcard {
+      height: 170px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s ease;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flashcard-front {
+      background: linear-gradient(135deg, #ffd6e7, #f8a7c6);
+      border: 2px solid #f48fb1;
+      color: #6a163f;
+    }
+
+    .flashcard-back {
+      background: linear-gradient(135deg, #d81b60, #8e1645);
+      border: 2px solid #f7bfd4;
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-top {
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .flashcard-main {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .flashcard-sub {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .factory-wrap {
+      background: linear-gradient(180deg, #fff7fb, #ffe0ef);
+    }
+
+    .factory-game {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #2e1640 0%, #4a1d55 48%, #6a285f 100%);
+      padding: 24px;
+      box-shadow: inset 0 0 30px rgba(255,255,255,0.05), var(--shadow);
+      min-height: 360px;
+    }
+
+    .factory-lights {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(255,255,255,0.22) 0 6px, transparent 7px),
+        radial-gradient(circle at 30% 12%, rgba(255,220,240,0.18) 0 5px, transparent 6px),
+        radial-gradient(circle at 48% 15%, rgba(255,255,255,0.18) 0 6px, transparent 7px),
+        radial-gradient(circle at 68% 13%, rgba(255,220,240,0.18) 0 5px, transparent 6px),
+        radial-gradient(circle at 86% 16%, rgba(255,255,255,0.2) 0 6px, transparent 7px);
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .factory-track {
+      position: relative;
+      margin-top: 30px;
+      height: 120px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #26292f, #3b4048);
+      border: 3px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 8px 22px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+
+    .factory-track::before {
+      content: "";
+      position: absolute;
+      inset: 18px 12px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.06) 0 28px,
+        rgba(0,0,0,0.10) 28px 56px
+      );
+    }
+
+    .factory-box {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 132px;
+      height: 88px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffbfd3, #f06292);
+      border: 3px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #5b1235;
+      font-size: 1.55rem;
+      font-weight: 900;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.28);
+      z-index: 2;
+      transition: left 0.12s linear, transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .factory-end {
+      position: absolute;
+      right: 12px;
+      top: 14px;
+      bottom: 14px;
+      width: 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff8fb3, #d81b60);
+      box-shadow: 0 0 20px rgba(248, 143, 177, 0.45);
+      z-index: 1;
+    }
+
+    .factory-choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .factory-choice {
+      border: none;
+      border-radius: 22px;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #fff1f7, #ffd5e6);
+      color: #6a163f;
+      font-size: 1.5rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .factory-choice:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(123, 24, 69, 0.16);
+      filter: brightness(1.02);
+    }
+
+    .factory-choice.correct {
+      background: linear-gradient(135deg, #b7f7d0, #58cc7a);
+      color: #184f2c;
+    }
+
+    .factory-choice.wrong {
+      background: linear-gradient(135deg, #ffd2de, #ff8ab0);
+      color: #741639;
+    }
+
+    .exam-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      border: 2px solid #f6c1d6;
+      box-shadow: var(--shadow);
+    }
+
+    .exam-card button {
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .exam-run {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .progress {
+      height: 16px;
+      border-radius: 999px;
+      background: #ececec;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f48fb1, #d81b60);
+      transition: width 0.25s ease;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #6d6d6d;
+      padding: 10px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 700px) {
+      .game-area { height: 500px; }
+      .meteor { width: 72px; height: 72px; font-size: 0.85rem; }
+      .meteor::after { left: 22px; width: 24px; height: 38px; }
+      .big-question { font-size: 1.6rem; }
+      header h1 { font-size: 1.6rem; }
+      .meteor-hud {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hud-side,
+      .hud-side.right {
+        text-align: center;
+      }
+      .answer-input {
+        width: 100%;
+      }
+      .flashcards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+      .flashcard {
+        height: 150px;
+      }
+      .flashcard-main {
+        font-size: 1.6rem;
+      }
+      .factory-choices {
+        grid-template-columns: 1fr;
+      }
+      .factory-box {
+        width: 110px;
+        height: 76px;
+        font-size: 1.2rem;
+      }
+    }
+      .meteor { width: 90px; height: 90px; font-size: 1rem; }
+      .meteor::after { right: 70px; width: 80px; }
+      .big-question { font-size: 1.6rem; }
+      header h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aprèn les taules de multiplicar</h1>
+    <p>Taules del 0 al 12, explicacions, jocs i exàmens</p>
+    <nav>
+      <button class="tab-btn active" data-tab="taules">Taules 0-12</button>
+      <button class="tab-btn" data-tab="aprendre">Com es fa</button>
+      <button class="tab-btn" data-tab="joc1">Joc 1: Meteorits</button>
+      <button class="tab-btn" data-tab="joc2">Joc 2: Quiz ràpid</button>
+      <button class="tab-btn" data-tab="targetes">Targetes</button>
+      <button class="tab-btn" data-tab="fabrica">Fàbrica ràpida</button>
+      <button class="tab-btn" data-tab="examen">Examen</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="taules" class="active">
+      <div class="hero-card">
+        <h2>Les taules de multiplicar del 0 al 12</h2>
+        <p>Aquí tens totes les taules per practicar i memoritzar. Llegeix-les a poc a poc i repeteix-les en veu alta.</p>
+      </div>
+      <div id="tablesGrid" class="tables-grid"></div>
+    </section>
+
+    <section id="aprendre">
+      <div class="hero-card">
+        <h2>Com aprendre a multiplicar</h2>
+        <p>Aquest apartat t’ensenya una manera fàcil d’entendre les multiplicacions.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Pensa en grups</h3>
+          <p>Multiplicar és fer grups iguals. Per exemple, <strong>3 × 4</strong> vol dir <strong>3 grups de 4</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Suma repetida</h3>
+          <p><strong>3 × 4 = 4 + 4 + 4 = 12</strong>. És una suma repetida.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Trucs fàcils</h3>
+          <p>Qualsevol número per <strong>0</strong> fa <strong>0</strong>. Qualsevol número per <strong>1</strong> queda igual. Per <strong>10</strong>, afegeix un zero.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Salta i compta</h3>
+          <p>Per la taula del 5: 5, 10, 15, 20... Per la del 2: 2, 4, 6, 8...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Exemple pas a pas</h3>
+        <p><strong>4 × 3</strong> vol dir 4 grups de 3.</p>
+        <p><strong>3 + 3 + 3 + 3 = 12</strong></p>
+        <p>Per tant, <strong>4 × 3 = 12</strong>.</p>
+      </div>
+    </section>
+
+    <section id="joc1">
+      <div class="hero-card">
+        <h2>Joc 1: Para els meteorits</h2>
+        <p>Tria una taula. Els meteorits cauran del cel amb multiplicacions a dins. Escriu el resultat a la barra de text de sota i, si és correcte, el meteorit es trencarà.</p>
+      </div>
+
+      <div class="controls">
+        <label for="meteorTable"><strong>Taula:</strong></label>
+        <select id="meteorTable"></select>
+        <button id="startMeteorGame" class="primary-btn">Començar joc</button>
+      </div>
+
+      <div class="status-bar">
+        <div class="badge">Punts: <span id="meteorScore">0</span></div>
+        <div class="badge">Vida de la base: <span id="meteorLives">100</span></div>
+        <div class="badge">Meta: <span id="meteorGoal">100</span> punts</div>
+        <div class="badge">Objectiu: taula del <span id="meteorTarget">0</span></div>
+      </div>
+
+      <div class="meteor-shell">
+        <div id="gameArea" class="game-area">
+          <div class="meteor-stars"></div>
+          <div class="city"></div>
+        </div>
+        <div class="meteor-hud">
+          <div class="hud-side" id="meteorLevelLabel">Nivell 1 · Taula del 0</div>
+          <div class="hud-center">
+            <input id="meteorAnswer" class="answer-input" type="number" placeholder="Resultat" />
+            <button id="checkMeteorAnswer" class="primary-btn">Trencar meteorit</button>
+          </div>
+          <div class="hud-side right">Punts: <span id="meteorHudScore">0</span></div>
+        </div>
+      </div>
+      <div id="meteorMessage" class="card">Prem «Començar joc» per jugar.</div>
+    </section>
+
+    <section id="joc2">
+      <div class="hero-card">
+        <h2>Joc 2: Quiz ràpid</h2>
+        <p>Un joc inventat: respon preguntes de multiplicar amb 4 opcions. Intenta encertar-ne moltes seguides.</p>
+      </div>
+
+      <div class="controls">
+        <label for="quizTable"><strong>Taula:</strong></label>
+        <select id="quizTable"></select>
+        <button id="startQuiz" class="primary-btn">Nova pregunta</button>
+      </div>
+
+      <div class="status-bar">
+        <div class="badge">Encerts seguits: <span id="streak">0</span></div>
+        <div class="badge">Puntuació: <span id="quizScore">0</span></div>
+      </div>
+
+      <div class="card">
+        <div id="quizQuestion" class="big-question">Prem «Nova pregunta»</div>
+        <div id="quizChoices" class="mc-grid"></div>
+        <div id="quizFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <section id="targetes">
+      <div class="hero-card">
+        <h2>Targetes de multiplicacions</h2>
+        <p>En aquest apartat hi ha targetes amb multiplicacions. Quan cliques una targeta, gira i et mostra el resultat. Pots practicar una taula concreta i girar tantes targetes com vulguis.</p>
+      </div>
+
+      <div class="card">
+        <div class="controls">
+          <label for="flashTable"><strong>Tria una taula:</strong></label>
+          <select id="flashTable"></select>
+          <button id="generateFlashcards" class="primary-btn">Generar targetes</button>
+          <button id="resetFlashcards" class="primary-btn">Tornar-les a girar</button>
+        </div>
+        <p style="margin-top: 0;">Les targetes mostren multiplicacions del 0 al 12. Fes clic a qualsevol targeta per girar-la i veure el resultat.</p>
+      </div>
+
+      <div id="flashcardsGrid" class="flashcards-grid"></div>
+    </section>
+
+    <section id="fabrica">
+      <div class="hero-card">
+        <h2>Joc nou: Fàbrica ràpida</h2>
+        <p>En aquest joc has de resoldre multiplicacions molt de pressa per enviar caixes a la cinta correcta. Cada caixa porta una multiplicació i tu has de decidir quin resultat té. Està pensat per estimular la resolució ràpida, la memòria i la confiança amb les taules.</p>
+      </div>
+
+      <div class="card">
+        <div class="controls">
+          <label for="factoryTable"><strong>Tria una taula:</strong></label>
+          <select id="factoryTable"></select>
+
+          <label for="factoryDifficulty"><strong>Dificultat:</strong></label>
+          <select id="factoryDifficulty">
+            <option value="1">Nivell 1 · Molt fàcil</option>
+            <option value="2">Nivell 2 · Normal</option>
+            <option value="3">Nivell 3 · Molt difícil</option>
+          </select>
+
+          <button id="startFactoryGame" class="primary-btn">Començar joc</button>
+          <button id="nextFactoryRound" class="primary-btn">Nova ronda</button>
+        </div>
+        <p style="margin-top: 0;">Cada ronda et mostra una multiplicació al centre i tres contenidors amb possibles resultats. Has de clicar el contenidor correcte abans que la caixa arribi al final de la cinta. Cada encert suma punts i cada error fa perdre energia.</p>
+      </div>
+
+      <div class="card factory-wrap">
+        <div class="status-bar">
+          <div class="badge">Punts: <span id="factoryScore">0</span></div>
+          <div class="badge">Energia: <span id="factoryLives">5</span></div>
+          <div class="badge">Ronda: <span id="factoryRound">0</span></div>
+          <div class="badge">Taula: <span id="factoryTarget">0</span></div>
+        </div>
+
+        <div class="factory-game">
+          <div class="factory-lights"></div>
+          <div class="factory-track">
+            <div id="factoryBox" class="factory-box">3 × 4</div>
+            <div class="factory-end"></div>
+          </div>
+
+          <div id="factoryChoices" class="factory-choices"></div>
+        </div>
+
+        <div id="factoryMessage" class="card">Prem «Començar joc» per començar la fàbrica ràpida.</div>
+      </div>
+    </section>
+
+    <section id="examen">
+      <div class="hero-card">
+        <h2>Examen de cada taula</h2>
+        <p>Tria una taula i fes un petit examen de 10 preguntes.</p>
+      </div>
+
+      <div class="exam-grid" id="examCards"></div>
+
+      <div id="examRun" class="card exam-run">
+        <h3 id="examTitle">Examen</h3>
+        <div class="status-bar">
+          <div class="badge">Pregunta: <span id="examCount">1</span>/10</div>
+          <div class="badge">Encerts: <span id="examHits">0</span></div>
+        </div>
+
+        <div class="question-box">
+          <div id="examQuestion" class="big-question">0 × 0</div>
+          <input id="examAnswer" class="answer-input" type="number" placeholder="Escriu la resposta" />
+          <button id="checkExam" class="primary-btn">Comprovar</button>
+          <div id="examFeedback" class="feedback"></div>
+        </div>
+
+        <div class="progress">
+          <div id="examProgress" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">Fet amb HTML, CSS i JavaScript per practicar les multiplicacions.</div>
+  </main>
+
+  <script>
+    const tablesGrid = document.getElementById('tablesGrid');
+    const examCards = document.getElementById('examCards');
+    const meteorTable = document.getElementById('meteorTable');
+    const quizTable = document.getElementById('quizTable');
+    const flashTable = document.getElementById('flashTable');
+    const flashcardsGrid = document.getElementById('flashcardsGrid');
+    const factoryTable = document.getElementById('factoryTable');
+    const factoryDifficulty = document.getElementById('factoryDifficulty');
+
+    for (let t = 0; t <= 12; t++) {
+      const box = document.createElement('div');
+      box.className = 'table-box';
+      box.innerHTML = `<h3>Taula del ${t}</h3>` + Array.from({ length: 13 }, (_, i) => `<p>${t} × ${i} = ${t * i}</p>`).join('');
+      tablesGrid.appendChild(box);
+
+      const option1 = document.createElement('option');
+      option1.value = t;
+      option1.textContent = `Taula del ${t}`;
+      meteorTable.appendChild(option1);
+
+      const option2 = document.createElement('option');
+      option2.value = t;
+      option2.textContent = `Taula del ${t}`;
+      quizTable.appendChild(option2);
+
+      const option3 = document.createElement('option');
+      option3.value = t;
+      option3.textContent = `Taula del ${t}`;
+      flashTable.appendChild(option3);
+
+      const option4 = document.createElement('option');
+      option4.value = t;
+      option4.textContent = `Taula del ${t}`;
+      factoryTable.appendChild(option4);
+
+      const examCard = document.createElement('div');
+      examCard.className = 'exam-card';
+      examCard.innerHTML = `
+        <h3>Examen taula del ${t}</h3>
+        <p>10 preguntes de la taula del ${t}.</p>
+        <button class="primary-btn" onclick="startExam(${t})">Començar</button>
+      `;
+      examCards.appendChild(examCard);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================
+    // JOC 1: METEORITS
+    // =========================
+    const gameArea = document.getElementById('gameArea');
+    const meteorScoreEl = document.getElementById('meteorScore');
+    const meteorLivesEl = document.getElementById('meteorLives');
+    const meteorGoalEl = document.getElementById('meteorGoal');
+    const meteorTargetEl = document.getElementById('meteorTarget');
+    const meteorHudScoreEl = document.getElementById('meteorHudScore');
+    const meteorLevelLabelEl = document.getElementById('meteorLevelLabel');
+    const meteorMessage = document.getElementById('meteorMessage');
+    const meteorAnswerInput = document.getElementById('meteorAnswer');
+    const checkMeteorAnswerBtn = document.getElementById('checkMeteorAnswer');
+    const startMeteorGameBtn = document.getElementById('startMeteorGame');
+
+    let meteorInterval = null;
+    let meteorMoveTimer = null;
+    let meteorScore = 0;
+    let meteorLives = 100;
+    let meteorGoal = 100;
+    let meteorTarget = 0;
+    let activeMeteors = [];
+    let currentLowestMeteor = null;
+    let meteorGameRunning = false;
+
+    function clearMeteorVisualSelection() {
+      activeMeteors.forEach(m => {
+        m.el.classList.remove('meteor-highlight');
+      });
+    }
+
+    function updateLowestMeteor() {
+      if (activeMeteors.length === 0) {
+        currentLowestMeteor = null;
+        return;
+      }
+
+      currentLowestMeteor = activeMeteors.reduce((lowest, meteor) => {
+        if (!lowest) return meteor;
+        return meteor.y > lowest.y ? meteor : lowest;
+      }, null);
+
+      clearMeteorVisualSelection();
+      if (currentLowestMeteor) {
+        currentLowestMeteor.el.classList.add('meteor-highlight');
+      }
+    }
+
+    function removeMeteor(meteor) {
+      if (!meteor) return;
+      meteor.el.remove();
+      activeMeteors = activeMeteors.filter(m => m !== meteor);
+      if (currentLowestMeteor === meteor) {
+        currentLowestMeteor = null;
+      }
+      updateLowestMeteor();
+    }
+
+    function clearMeteorGame() {
+      clearInterval(meteorInterval);
+      clearInterval(meteorMoveTimer);
+      meteorInterval = null;
+      meteorMoveTimer = null;
+      meteorGameRunning = false;
+      activeMeteors.forEach(m => m.el.remove());
+      activeMeteors = [];
+      currentLowestMeteor = null;
+    }
+
+    function createMeteorExplosion(meteor) {
+      meteor.el.style.transition = 'transform 0.15s ease, opacity 0.15s ease';
+      meteor.el.style.transform = 'scale(1.35)';
+      meteor.el.style.opacity = '0';
+    }
+
+    function spawnMeteor() {
+      if (!meteorGameRunning) return;
+
+      const isCorrectFamily = Math.random() < 0.65;
+      let a;
+      let b = randomInt(0, 12);
+
+      if (isCorrectFamily) {
+        a = meteorTarget;
+      } else {
+        a = randomInt(0, 12);
+        while (a === meteorTarget) {
+          a = randomInt(0, 12);
+        }
+      }
+
+      const el = document.createElement('div');
+      el.className = 'meteor';
+      el.innerHTML = `<span>${a}×${b}</span>`;
+
+      const meteor = {
+        el,
+        a,
+        b,
+        correct: a === meteorTarget,
+        x: randomInt(18, Math.max(18, gameArea.clientWidth - 110)),
+        y: -96,
+        speed: meteorTarget <= 3
+          ? (randomInt(10, 13) / 20)
+          : (randomInt(6, 8) / 20)
+      };
+
+      el.style.left = `${meteor.x}px`;
+      el.style.top = `${meteor.y}px`;
+      el.title = `${a} × ${b}`;
+
+      gameArea.appendChild(el);
+      activeMeteors.push(meteor);
+      updateLowestMeteor();
+    }
+
+    function moveMeteors() {
+      if (!meteorGameRunning) return;
+
+      const cityTop = gameArea.clientHeight - 150;
+
+      activeMeteors.slice().forEach(meteor => {
+        meteor.y += meteor.speed;
+        meteor.el.style.top = `${meteor.y}px`;
+
+        if (meteor.y + 86 >= cityTop) {
+          meteorLives = Math.max(0, meteorLives - 10);
+          meteorLivesEl.textContent = meteorLives;
+          meteorMessage.innerHTML = '<strong class="bad">Impacte!</strong> Un meteorit ha colpejat la base i la base ha perdut 10 punts de vida.';
+          removeMeteor(meteor);
+        }
+      });
+
+      if (meteorLives <= 0) {
+        endMeteorGame('Has perdut. La base s’ha quedat sense vida.');
+        return;
+      }
+
+      if (meteorScore >= meteorGoal) {
+        endMeteorGame('Has guanyat! Has arribat a la meta de punts.');
+        return;
+      }
+
+      updateLowestMeteor();
+    }
+
+    function endMeteorGame(text) {
+      clearMeteorGame();
+      meteorMessage.innerHTML = `<strong>Final del joc.</strong> ${text} Puntuació final: <strong>${meteorScore}</strong>`;
+    }
+
+    function startMeteorGame() {
+      clearMeteorGame();
+      meteorScore = 0;
+      meteorLives = 100;
+      meteorGoal = 100;
+      meteorTarget = Number(meteorTable.value);
+      meteorGameRunning = true;
+
+      meteorScoreEl.textContent = meteorScore;
+        meteorHudScoreEl.textContent = meteorScore;
+      meteorLivesEl.textContent = meteorLives;
+      meteorGoalEl.textContent = meteorGoal;
+      meteorTargetEl.textContent = meteorTarget;
+      meteorLevelLabelEl.textContent = `Nivell ${meteorTarget + 1} · Taula del ${meteorTarget}`;
+      meteorHudScoreEl.textContent = meteorScore;
+      meteorAnswerInput.value = '';
+      meteorMessage.textContent = 'Escriu el resultat del meteorit que està més avall i prem el botó. Cada meteorit trencat val 10 punts. Cada meteorit que toca la base resta 10 punts de vida a la base.';
+
+      // Primer meteorit immediat
+      spawnMeteor();
+
+      // Meteorits continus
+      meteorInterval = setInterval(() => {
+        spawnMeteor();
+      }, meteorTarget <= 3 ? 2300 : 2600);
+
+      // Moviment continu
+      meteorMoveTimer = setInterval(() => {
+        moveMeteors();
+      }, 20);
+    }
+
+    function checkMeteorAnswer() {
+      if (!meteorGameRunning) {
+        meteorMessage.innerHTML = '<strong>Prem «Començar joc» per començar.</strong>';
+        return;
+      }
+
+      if (!currentLowestMeteor) {
+        meteorMessage.innerHTML = '<strong>Encara no hi ha cap meteorit visible.</strong>';
+        return;
+      }
+
+      const value = Number(meteorAnswerInput.value);
+      const correctResult = currentLowestMeteor.a * currentLowestMeteor.b;
+
+      if (value === correctResult) {
+        meteorScore += 10;
+        meteorScoreEl.textContent = meteorScore;
+        meteorMessage.innerHTML = `<strong class="good">Boom!</strong> ${currentLowestMeteor.a} × ${currentLowestMeteor.b} = ${correctResult}`;
+        const meteorToRemove = currentLowestMeteor;
+        createMeteorExplosion(meteorToRemove);
+        setTimeout(() => removeMeteor(meteorToRemove), 150);
+      } else {
+        meteorMessage.innerHTML = `<strong class="bad">No!</strong> ${currentLowestMeteor.a} × ${currentLowestMeteor.b} = ${correctResult}`;
+      }
+
+      if (meteorScore >= meteorGoal) {
+        endMeteorGame('Has guanyat! Has arribat a la meta de punts.');
+        return;
+      }
+
+      meteorAnswerInput.value = '';
+      meteorAnswerInput.focus();
+    }
+
+    startMeteorGameBtn.addEventListener('click', startMeteorGame);
+    checkMeteorAnswerBtn.addEventListener('click', checkMeteorAnswer);
+    meteorAnswerInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        checkMeteorAnswer();
+      }
+    });
+
+    // =========================
+    // JOC 2: QUIZ RÀPID
+    // =========================
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizChoices = document.getElementById('quizChoices');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const streakEl = document.getElementById('streak');
+    const quizScoreEl = document.getElementById('quizScore');
+    let currentQuiz = null;
+    let streak = 0;
+    let quizScore = 0;
+
+    function generateQuizQuestion() {
+      const table = Number(quizTable.value);
+      const multiplier = randomInt(0, 12);
+      const answer = table * multiplier;
+      const options = new Set([answer]);
+
+      while (options.size < 4) {
+        const fake = Math.max(0, answer + randomInt(-10, 10));
+        options.add(fake);
+      }
+
+      currentQuiz = { table, multiplier, answer };
+      quizQuestion.textContent = `${table} × ${multiplier} = ?`;
+      quizChoices.innerHTML = '';
+
+      shuffle([...options]).forEach(option => {
+        const btn = document.createElement('div');
+        btn.className = 'choice';
+        btn.textContent = option;
+        btn.addEventListener('click', () => {
+          if (option === answer) {
+            streak += 1;
+            quizScore += 10;
+            quizFeedback.innerHTML = '<span class="good">Correcte! Molt bé!</span>';
+          } else {
+            streak = 0;
+            quizFeedback.innerHTML = `<span class="bad">No. La resposta correcta era ${answer}.</span>`;
+          }
+          streakEl.textContent = streak;
+          quizScoreEl.textContent = quizScore;
+          setTimeout(generateQuizQuestion, 700);
+        });
+        quizChoices.appendChild(btn);
+      });
+    }
+
+    document.getElementById('startQuiz').addEventListener('click', generateQuizQuestion);
+
+    // =========================
+    // TARGETES
+    // =========================
+    function createFlashcard(table, multiplier) {
+      const result = table * multiplier;
+      const card = document.createElement('div');
+      card.className = 'flashcard';
+      card.innerHTML = `
+        <div class="flashcard-inner">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-top">Multiplicació</div>
+            <div class="flashcard-main">${table} × ${multiplier}</div>
+            <div class="flashcard-sub">Fes clic per girar</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="flashcard-top">Resultat</div>
+            <div class="flashcard-main">${result}</div>
+            <div class="flashcard-sub">${table} × ${multiplier} = ${result}</div>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+
+      return card;
+    }
+
+    function generateFlashcards() {
+      const table = Number(flashTable.value);
+      flashcardsGrid.innerHTML = '';
+
+      const multipliers = Array.from({ length: 13 }, (_, i) => i);
+      shuffle(multipliers).forEach(multiplier => {
+        flashcardsGrid.appendChild(createFlashcard(table, multiplier));
+      });
+    }
+
+    function resetFlashcards() {
+      document.querySelectorAll('.flashcard').forEach(card => {
+        card.classList.remove('flipped');
+      });
+    }
+
+    document.getElementById('generateFlashcards').addEventListener('click', generateFlashcards);
+    document.getElementById('resetFlashcards').addEventListener('click', resetFlashcards);
+
+    generateFlashcards();
+
+    // =========================
+    // FÀBRICA RÀPIDA
+    // =========================
+    const factoryBox = document.getElementById('factoryBox');
+    const factoryChoices = document.getElementById('factoryChoices');
+    const factoryMessage = document.getElementById('factoryMessage');
+    const factoryScoreEl = document.getElementById('factoryScore');
+    const factoryLivesEl = document.getElementById('factoryLives');
+    const factoryRoundEl = document.getElementById('factoryRound');
+    const factoryTargetEl = document.getElementById('factoryTarget');
+
+    let factoryGame = {
+      running: false,
+      score: 0,
+      lives: 5,
+      round: 0,
+      table: 0,
+      currentQuestion: null,
+      animationId: null,
+      position: 18,
+      speed: 1.2,
+      difficulty: 1,
+      solved: false
+    };
+
+    function buildFactoryOptions(correctAnswer) {
+      const values = new Set([correctAnswer]);
+      while (values.size < 3) {
+        const fake = Math.max(0, correctAnswer + randomInt(-8, 8));
+        values.add(fake);
+      }
+      return shuffle([...values]);
+    }
+
+    function resetFactoryBoxVisual() {
+      factoryBox.style.opacity = '1';
+      factoryBox.style.transform = 'translateY(-50%) scale(1)';
+    }
+
+    function stopFactoryAnimation() {
+      if (factoryGame.animationId) {
+        cancelAnimationFrame(factoryGame.animationId);
+        factoryGame.animationId = null;
+      }
+    }
+
+    function updateFactoryPanel() {
+      factoryScoreEl.textContent = factoryGame.score;
+      factoryLivesEl.textContent = factoryGame.lives;
+      factoryRoundEl.textContent = factoryGame.round;
+      factoryTargetEl.textContent = factoryGame.table;
+    }
+
+    function finishFactoryGame(text) {
+      stopFactoryAnimation();
+      factoryGame.running = false;
+      factoryMessage.innerHTML = `<strong>Final del joc.</strong> ${text} Puntuació final: <strong>${factoryGame.score}</strong>`;
+    }
+
+    function animateFactoryBox() {
+      const limit = document.querySelector('.factory-track').clientWidth - 160;
+
+      function frame() {
+        if (!factoryGame.running || factoryGame.solved) return;
+        factoryGame.position += factoryGame.speed;
+        factoryBox.style.left = `${factoryGame.position}px`;
+
+        if (factoryGame.position >= limit) {
+          factoryGame.lives -= 1;
+          updateFactoryPanel();
+          factoryMessage.innerHTML = '<strong class="bad">Massa tard!</strong> La caixa ha arribat al final de la cinta.';
+
+          if (factoryGame.lives <= 0) {
+            finishFactoryGame('T’has quedat sense energia a la fàbrica.');
+            return;
+          }
+
+          setTimeout(() => {
+            nextFactoryRound();
+          }, 500);
+          return;
+        }
+
+        factoryGame.animationId = requestAnimationFrame(frame);
+      }
+
+      factoryGame.animationId = requestAnimationFrame(frame);
+    }
+
+    function handleFactoryChoice(value, buttonEl) {
+      if (!factoryGame.running || factoryGame.solved) return;
+      const correct = factoryGame.currentQuestion.answer;
+      const buttons = document.querySelectorAll('.factory-choice');
+
+      if (value === correct) {
+        factoryGame.solved = true;
+        factoryGame.score += 10;
+        buttonEl.classList.add('correct');
+        resetFactoryBoxVisual();
+        factoryBox.style.transform = 'translateY(-50%) scale(1.1)';
+        factoryBox.style.opacity = '0.25';
+        updateFactoryPanel();
+        factoryMessage.innerHTML = `<strong class="good">Correcte!</strong> ${factoryGame.currentQuestion.text} = ${correct}`;
+
+        if (factoryGame.score >= 100) {
+          finishFactoryGame('Has superat la fàbrica ràpida arribant a 100 punts.');
+          return;
+        }
+
+        stopFactoryAnimation();
+        setTimeout(() => {
+          nextFactoryRound();
+        }, 550);
+      } else {
+        buttonEl.classList.add('wrong');
+        factoryGame.lives -= 1;
+        updateFactoryPanel();
+        factoryMessage.innerHTML = `<strong class="bad">No!</strong> ${factoryGame.currentQuestion.text} = ${correct}`;
+        if (factoryGame.lives <= 0) {
+          finishFactoryGame('T’has quedat sense energia a la fàbrica.');
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+      });
+    }
+
+    function renderFactoryChoices(options) {
+      factoryChoices.innerHTML = '';
+      options.forEach(value => {
+        const button = document.createElement('button');
+        button.className = 'factory-choice';
+        button.textContent = value;
+        button.addEventListener('click', () => handleFactoryChoice(value, button));
+        factoryChoices.appendChild(button);
+      });
+    }
+
+    function nextFactoryRound() {
+      if (!factoryGame.running) return;
+      stopFactoryAnimation();
+      factoryGame.round += 1;
+      factoryGame.position = 18;
+      factoryGame.solved = false;
+      // velocitat segons dificultat
+      let baseSpeed;
+      if (factoryGame.difficulty === 1) {
+        // Molt fàcil: moviment lent
+        baseSpeed = 0.9 + (factoryGame.round * 0.03);
+      } else if (factoryGame.difficulty === 2) {
+        // Normal: velocitat mitjana
+        baseSpeed = 1.4 + (factoryGame.round * 0.05);
+      } else {
+        // Molt difícil: la caixa només triga aproximadament 2‑3 segons a arribar
+        // velocitat molt alta perquè l'usuari hagi de respondre gairebé immediatament
+        baseSpeed = 4.5 + (factoryGame.round * 0.08);
+      }
+
+      factoryGame.speed = baseSpeed;
+      resetFactoryBoxVisual();
+      factoryBox.style.left = `${factoryGame.position}px`;
+
+      const multiplier = randomInt(0, 12);
+      const answer = factoryGame.table * multiplier;
+      factoryGame.currentQuestion = {
+        multiplier,
+        answer,
+        text: `${factoryGame.table} × ${multiplier}`
+      };
+
+      factoryBox.textContent = factoryGame.currentQuestion.text;
+      renderFactoryChoices(buildFactoryOptions(answer));
+      updateFactoryPanel();
+      factoryMessage.textContent = 'Tria el contenidor correcte abans que la caixa arribi al final de la cinta.';
+      animateFactoryBox();
+    }
+
+    function startFactoryGame() {
+      stopFactoryAnimation();
+      factoryGame.running = true;
+      factoryGame.score = 0;
+      factoryGame.lives = 5;
+      factoryGame.round = 0;
+      factoryGame.table = Number(factoryTable.value);
+      factoryGame.difficulty = Number(factoryDifficulty.value);
+      factoryGame.position = 18;
+      factoryGame.speed = 1.2;
+      factoryGame.solved = false;
+      updateFactoryPanel();
+      nextFactoryRound();
+    }
+
+    document.getElementById('startFactoryGame').addEventListener('click', startFactoryGame);
+    document.getElementById('nextFactoryRound').addEventListener('click', () => {
+      if (factoryGame.running) {
+        nextFactoryRound();
+      }
+    });
+
+    // =========================
+    // EXAMEN
+    // =========================
+    const examRun = document.getElementById('examRun');
+    const examTitle = document.getElementById('examTitle');
+    const examCount = document.getElementById('examCount');
+    const examHits = document.getElementById('examHits');
+    const examQuestion = document.getElementById('examQuestion');
+    const examAnswer = document.getElementById('examAnswer');
+    const examFeedback = document.getElementById('examFeedback');
+    const examProgress = document.getElementById('examProgress');
+
+    let examState = {
+      table: 0,
+      index: 0,
+      hits: 0,
+      questions: []
+    };
+
+    window.startExam = function(table) {
+      examState.table = table;
+      examState.index = 0;
+      examState.hits = 0;
+      examState.questions = shuffle(Array.from({ length: 10 }, () => randomInt(0, 12)));
+      examRun.style.display = 'block';
+      examTitle.textContent = `Examen de la taula del ${table}`;
+      examFeedback.textContent = '';
+      renderExamQuestion();
+      document.getElementById('examen').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function renderExamQuestion() {
+      const q = examState.questions[examState.index];
+      examCount.textContent = examState.index + 1;
+      examHits.textContent = examState.hits;
+      examQuestion.textContent = `${examState.table} × ${q} = ?`;
+      examAnswer.value = '';
+      examAnswer.focus();
+      examProgress.style.width = `${(examState.index / 10) * 100}%`;
+    }
+
+    function finishExam() {
+      examQuestion.textContent = `Nota final: ${examState.hits}/10`;
+      examFeedback.innerHTML = examState.hits >= 7
+        ? '<span class="good">Molt bé! Has aprovat l’examen.</span>'
+        : '<span class="bad">Continua practicant i torna-ho a provar.</span>';
+      examProgress.style.width = '100%';
+    }
+
+    function checkExamAnswer() {
+      if (!examState.questions.length) return;
+      const q = examState.questions[examState.index];
+      const correct = examState.table * q;
+      const value = Number(examAnswer.value);
+
+      if (value === correct) {
+        examState.hits += 1;
+        examFeedback.innerHTML = '<span class="good">Correcte!</span>';
+      } else {
+        examFeedback.innerHTML = `<span class="bad">Incorrecte. La resposta era ${correct}.</span>`;
+      }
+
+      examHits.textContent = examState.hits;
+      examState.index += 1;
+
+      setTimeout(() => {
+        if (examState.index >= 10) {
+          finishExam();
+        } else {
+          examFeedback.textContent = '';
+          renderExamQuestion();
+        }
+      }, 800);
+    }
+
+    document.getElementById('checkExam').addEventListener('click', checkExamAnswer);
+    examAnswer.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkExamAnswer();
+    });
+  </script>
+</body>
+</html>
